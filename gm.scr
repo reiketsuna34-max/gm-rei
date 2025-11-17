@@ -1,0 +1,13 @@
+game.Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+        local maxHealth = humanoid.MaxHealth
+        
+        humanoid.HealthChanged:Connect(function(newHealth)
+            -- Only reset health if it's lower than max health (assuming it's damage)
+            if newHealth < maxHealth then
+                humanoid.Health = maxHealth
+            end
+        end)
+    end)
+end)
